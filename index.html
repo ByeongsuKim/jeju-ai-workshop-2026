@@ -46,9 +46,9 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid
 .dayhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .dayhead p{color:var(--soft)}
 .tl{list-style:none;margin:0;padding:0;position:relative}
-.tl li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;position:relative;padding-bottom:18px}
-.tl li::before{content:"";position:absolute;left:85px;top:12px;bottom:-4px;width:2px;background:var(--line)}
-.tl li:last-child::before{display:none}
+.tl>li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;position:relative;padding-bottom:18px}
+.tl>li::before{content:"";position:absolute;left:85px;top:12px;bottom:-4px;width:2px;background:var(--line)}
+.tl>li:last-child::before{display:none}
 .time{font-weight:700;font-size:15px;line-height:1.3;padding-top:4px;text-align:right}
 .time small{display:block;font-weight:400;color:var(--soft);font-size:13px}
 .box{position:relative;padding:2px 0 0 22px}
@@ -61,10 +61,12 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid
 .place{color:var(--soft);font-size:15px;margin-top:2px}
 .k-visit .card{margin-top:10px;background:var(--sea2);border-radius:14px;padding:14px 16px}
 .card{margin-top:6px}
-.card dl{margin:0;display:grid;gap:8px}
-.card dt{font-size:13px;font-weight:700;color:var(--soft)}
+.card dl{margin:0;display:grid;gap:10px}
+.card dt{font-size:13px;font-weight:700;color:var(--soft);margin-bottom:2px}
 .card dd{margin:0}
-.card ul{margin:2px 0 0;padding-left:18px}
+.card ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.card ul li{position:relative;padding-left:16px;line-height:1.5}
+.card ul li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--tan)}
 .chk{display:inline-block;font-size:13px;font-weight:700;color:var(--tan);border:1.5px solid var(--tan);border-radius:6px;padding:0 6px;margin-left:4px;vertical-align:1px}
 .maplink{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0 14px;border-radius:10px;border:1.5px solid var(--sea);color:var(--sea);font-weight:600;font-size:15px;text-decoration:none}
 :root[data-theme=dark] .maplink{color:#8fc8ef;border-color:#8fc8ef}
@@ -83,7 +85,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid
 .meal b{font-size:15px}
 .meal span{color:var(--soft);font-size:15px}
 footer{color:var(--soft);font-size:14px}
-@media(max-width:480px){.ticket{grid-template-columns:minmax(0,1fr) 84px}.stub b{font-size:26px}.tl li{grid-template-columns:58px minmax(0,1fr);gap:12px}.tl li::before{left:69px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.ticket{grid-template-columns:minmax(0,1fr) 84px}.stub b{font-size:26px}.tl>li{grid-template-columns:58px minmax(0,1fr);gap:12px}.tl>li::before{left:69px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.k-visit .card{padding:12px 13px}.box{padding-left:18px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
