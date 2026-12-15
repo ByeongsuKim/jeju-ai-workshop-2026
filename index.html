@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 워크샵 서울 가이드</title>
+<meta name="claude:search" content="휴대폰으로 보는 1박 2일 교원 연수 여행 안내 페이지입니다. 제주공항 출발부터 서울의 AI 체험관, 박물관, 과학관 견학까지 시간대별 일정, 장소, 이동 방법, 식사, 볼거리를 탑승권 모양 첫 화면과 타임라인으로 보여 줍니다. 여행 가이드북, 일정표, 행사 안내서와 비슷합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a151e);--ink:light-dark(#10202c,#e8eff4);--soft:light-dark(#5a6b78,#9fb1bf);
+--sea:light-dark(#0a5a8f,#0f4a73);--sea2:light-dark(#e6f1f8,#11283a);--tan:light-dark(#e8590c,#ff8a3d);
+--line:light-dark(#d9e3ea,#20384b);--card:light-dark(#ffffff,#0f1f2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.08;margin:0 0 8px;font-weight:700}
+h2{font-size:clamp(26px,5vw,34px);line-height:1.1;margin:0 0 6px}
+h3{font-size:19px;margin:0;line-height:1.35}
+p{margin:0}
+.hero{background:var(--sea);color:#fff}
+.hero .sub{opacity:.85;font-size:17px}
+.ticket{margin-top:22px;background:#fff;color:#10202c;border-radius:18px;display:grid;grid-template-columns:minmax(0,1fr) 112px;overflow:hidden;box-shadow:0 14px 0 -6px rgba(0,0,0,.18)}
+.tmain{padding:20px 20px 18px}
+.route{display:flex;align-items:center;gap:12px;margin:6px 0 14px}
+.city b{display:block;font-size:clamp(30px,8vw,44px);line-height:1;letter-spacing:.02em}
+.city span{font-size:14px;color:#5a6b78}
+.route svg{flex:1;height:34px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px dashed #c3d0da;padding-top:12px}
+.facts small{display:block;color:#5a6b78;font-size:13px}
+.facts strong{font-size:16px}
+.stub{background:var(--tan);color:#fff;padding:18px 12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border-left:2px dashed rgba(255,255,255,.7)}
+.stub b{font-size:34px;line-height:1}
+.stub span{font-size:14px}
+.status{margin-top:16px;font-size:15px;background:rgba(255,255,255,.12);border-radius:12px;padding:12px 14px}
+.status b{color:#ffd2b3}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto;display:flex;gap:6px;padding:8px max(5vw,16px);max-width:none}
+.scroll a{flex:none;text-decoration:none;padding:10px 14px;border-radius:999px;background:var(--sea2);font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+.scroll a:focus-visible,a:focus-visible{outline:3px solid var(--tan);outline-offset:2px}
+.dayhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.dayhead p{color:var(--soft)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;position:relative;padding-bottom:18px}
+.tl li::before{content:"";position:absolute;left:85px;top:12px;bottom:-4px;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.time{font-weight:700;font-size:15px;line-height:1.3;padding-top:4px;text-align:right}
+.time small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.box{position:relative;padding:2px 0 0 22px}
+.box::before{content:"";position:absolute;left:-6px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--soft)}
+.k-visit .box::before{border-color:var(--tan);background:var(--tan)}
+.k-meal .box::before{border-color:var(--sea)}
+.k-work .box::before{border-color:var(--sea);background:var(--sea)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:6px;background:var(--sea2);color:var(--ink);margin-bottom:4px}
+.k-visit .tag{background:var(--tan);color:#fff}
+.place{color:var(--soft);font-size:15px;margin-top:2px}
+.k-visit .card{margin-top:10px;background:var(--sea2);border-radius:14px;padding:14px 16px}
+.card{margin-top:6px}
+.card dl{margin:0;display:grid;gap:8px}
+.card dt{font-size:13px;font-weight:700;color:var(--soft)}
+.card dd{margin:0}
+.card ul{margin:2px 0 0;padding-left:18px}
+.chk{display:inline-block;font-size:13px;font-weight:700;color:var(--tan);border:1.5px solid var(--tan);border-radius:6px;padding:0 6px;margin-left:4px;vertical-align:1px}
+.maplink{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0 14px;border-radius:10px;border:1.5px solid var(--sea);color:var(--sea);font-weight:600;font-size:15px;text-decoration:none}
+:root[data-theme=dark] .maplink{color:#8fc8ef;border-color:#8fc8ef}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .maplink{color:#8fc8ef;border-color:#8fc8ef}}
+.now .box{outline:3px solid var(--tan);outline-offset:6px;border-radius:8px}
+.now .time{color:var(--tan)}
+.nowbadge{display:inline-block;background:var(--tan);color:#fff;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;margin-left:6px}
+.alt{background:var(--sea2)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h3{margin-bottom:6px}
+.panel p,.panel li{font-size:15px}
+.panel ul{margin:0;padding-left:18px}
+.meal{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.meal:first-of-type{border-top:0}
+.meal b{font-size:15px}
+.meal span{color:var(--soft);font-size:15px}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:480px){.ticket{grid-template-columns:minmax(0,1fr) 84px}.stub b{font-size:26px}.tl li{grid-template-columns:58px minmax(0,1fr);gap:12px}.tl li::before{left:69px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <p class="sub">교원 AI 역량강화 워크샵</p>
+    <h1>서울 1박 2일 현장 가이드</h1>
+    <p class="sub">AI 체험관·디지털 실감 전시·로봇 과학관을 돌아보고 전통뮤지컬도 보는 견학 중심 연수</p>
+    <div class="ticket" aria-label="여정 요약">
+      <div class="tmain">
+        <div class="route">
+          <div class="city"><b>CJU</b><span>제주국제공항</span></div>
+          <svg viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><path d="M4 26 Q60 -4 116 26" fill="none" stroke="#9fb3c2" stroke-width="2" stroke-dasharray="4 4"/><path d="M58 4 l8 5 -8 5 2 -5z" fill="#e8590c"/></svg>
+          <div class="city"><b>GMP</b><span>김포공항</span></div>
+        </div>
+        <div class="facts">
+          <div><small>가는 날</small><strong>12.18(금) 08:50</strong></div>
+          <div><small>오는 날</small><strong>12.19(토) 15:05</strong></div>
+          <div><small>집결</small><strong>제주공항 3층</strong></div>
+        </div>
+      </div>
+      <div class="stub"><b>6명</b><span>교원<br>2인 1실</span></div>
+    </div>
+    <p class="status" id="status">일정을 불러오는 중입니다.</p>
+  </div>
+</header>
+
+<nav aria-label="바로가기"><div class="scroll">
+  <a href="#day1">1일차</a><a href="#day2">2일차</a><a href="#stay">숙소·식사</a><a href="#bring">준비물·연락처</a>
+</div></nav>
+
+<section class="band" id="day1">
+  <div class="wrap">
+    <div class="dayhead"><div><h2>1일차 · 12월 18일(금)</h2><p>미래기술 체험, 디지털 실감 전시, 저녁에는 전통뮤지컬</p></div></div>
+    <ol class="tl" id="tl1"></ol>
+  </div>
+</section>
+
+<section class="band alt" id="day2">
+  <div class="wrap">
+    <div class="dayhead"><div><h2>2일차 · 12월 19일(토)</h2><p>로봇·AI 과학관 견학 후 제주로, 15:05 도착</p></div></div>
+    <ol class="tl" id="tl2"></ol>
+  </div>
+</section>
+
+<section class="band" id="stay">
+  <div class="wrap">
+    <h2>숙소와 식사</h2>
+    <div class="grid2">
+      <div class="panel">
+        <h3>숙소 <span class="chk">확정 후 안내</span></h3>
+        <p>서울역에서 걸어서 10분 안의 비즈니스호텔, 트윈룸 3실(2인 1실), 조식 포함. 호텔 이름·주소·방 배정은 예약이 끝나면 이곳에 올립니다.</p>
+      </div>
+      <div class="panel">
+        <h3>식사 4끼</h3>
+        <div id="meals"></div>
+        <p style="margin-top:8px">못 먹는 음식이나 알레르기가 있으면 출발 전에 인솔자에게 알려 주세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="bring">
+  <div class="wrap">
+    <h2>준비물과 연락처</h2>
+    <div class="grid2">
+      <div class="panel">
+        <h3>꼭 챙길 것</h3>
+        <ul>
+          <li>신분증 (탑승 필수)</li>
+          <li>노트북과 충전기 (1일차 실습)</li>
+          <li>교통카드 (공항철도·지하철)</li>
+          <li>방한복: 서울은 12월 중순 아침 영하권</li>
+          <li>짐은 백팩 하나: 1일차는 공항에서 바로 견학지로 갑니다</li>
+          <li>실습용 생성형 AI 도구 계정 (출발 전에 만들기)</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>연락처</h3>
+        <ul>
+          <li>인솔자: <span class="chk">확정 후 안내</span></li>
+          <li>서울로봇인공지능과학관 02-920-4300</li>
+          <li>국립중앙박물관 실감 영상관 02-2077-9091</li>
+          <li>국립정동극장 예매 문의 1577-3363</li>
+          <li>가는 편: 대한항공 09:50 제주 출발 <span class="chk">편명·좌석 발권 후 안내</span></li>
+          <li>오는 편: 대한항공 13:50 김포 출발, 15:05 제주 도착 <span class="chk">편명·좌석 발권 후 안내</span></li>
+        </ul>
+        <p style="margin-top:10px">견학지에서 흩어지면 그 자리에서 기다리고, 단체 메신저방에 위치를 남겨 주세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p>2026년 12월 15일 기준 일정입니다. 일정이 바뀌면 이 페이지도 함께 고쳐집니다. <span class="chk">확인 중</span> 표시는 아직 예약·확인이 끝나지 않은 항목입니다.</p>
+  </div>
+</footer>
+
+<script>
+{
+const map=q=>'https://map.naver.com/p/search/'+encodeURIComponent(q);
+const D1=[
+ {t:'08:50',k:'move',tag:'집결',h:'제주국제공항 3층 출발장 집결',p:'제주국제공항',m:'제주국제공항',
+  d:[['할 일','탑승 수속. 아침은 공항에서 각자 간단히 먹습니다.']]},
+ {t:'09:50',e:'11:05',k:'move',tag:'항공',h:'제주 → 김포, 대한항공',p:'09:50 출발 · 11:05 도착 <span class="chk">편명 발권 후 안내</span>',
+  d:[['이동','대한항공 직항, 약 1시간 15분.']]},
+ {t:'11:10',e:'11:40',k:'move',tag:'이동',h:'김포공항역 → 마곡나루역',p:'공항철도 한 정거장',
+  d:[['이동','도착하면 바로 김포공항역으로 가서 공항철도를 타고 마곡나루역에서 내립니다. 6번 출구가 서울퓨처랩과 바로 이어집니다.']]},
+ {t:'11:50',e:'14:00',k:'visit',tag:'견학',h:'서울퓨처랩 AI융합관',p:'강서구 마곡중앙5로 9 지하 1층',m:'서울퓨처랩',chk:'회차 시각 확인 중',
+  d:[['볼거리',['피지컬 AI: 직접 코딩한 로봇이 카메라·센서에 반응하는 체험','생성형 AI 프로그램 「AI웹툰 공작소」, 「미래 옷 연구소」']],
+     ['활동','학생용 2시간 체험 프로그램을 교사 시선으로 해 보고, 우리 학교 수업에 쓸 장면을 메모합니다.'],
+     ['알아둘 것','서울시가 운영하는 4차 산업혁명 체험센터입니다. 예약제이며 하루 3회(회당 2시간) 운영합니다.']]},
+ {t:'14:00',e:'14:50',k:'meal',tag:'점심',h:'늦은 점심',p:'마곡나루역 주변',m:'마곡나루역 맛집',
+  d:[['메뉴','역 주변 식당에서 자유롭게, 1인 1만~1만 5천 원 안팎']]},
+ {t:'14:50',e:'15:40',k:'move',tag:'이동',h:'마곡나루 → 서울역 → 이촌',p:'공항철도 + 지하철 4호선',
+  d:[['이동','공항철도로 서울역까지 간 뒤, 호텔에 큰 짐을 맡기고 4호선으로 이촌역에 갑니다.']]},
+ {t:'15:40',e:'16:50',k:'visit',tag:'견학',h:'국립중앙박물관 디지털 실감 영상관',p:'용산구, 4호선·경의중앙선 이촌역',m:'국립중앙박물관',
+  d:[['볼거리',['명품 실감: 대표 유물을 디지털로 확대해 보는 전시','실감 영상관 1·2관: 대형 화면으로 보는 문화유산 실감 영상']],
+     ['순서','15:40 명품 실감 먼저, 점검이 끝나는 16:00부터 1·2관. 1·2관은 15:30~16:00에 점검합니다.'],
+     ['활동','실감형 콘텐츠를 수업에 어떻게 쓸지 메모합니다.']]},
+ {t:'16:50',e:'17:15',k:'move',tag:'이동',h:'이촌 → 서울역, 호텔 체크인',p:'지하철 4호선',
+  d:[['이동','이촌역에서 4호선을 타고 서울역에 내려 호텔로 걸어갑니다.']]},
+ {t:'17:15',e:'18:15',k:'work',tag:'실습',h:'생성형 AI 수업 설계 실습',p:'호텔 회의실 또는 서울역 공유 회의실 <span class="chk">장소 확정 후 안내</span>',
+  d:[['활동','오늘 본 AI·실감 콘텐츠를 바탕으로 생성형 AI를 활용한 수업 1차시를 설계합니다. 1인 1수업안.'],['준비','노트북, 실습용 AI 도구 계정']]},
+ {t:'18:15',e:'18:30',k:'move',tag:'이동',h:'서울역 → 정동',p:'택시 2대(3명씩), 또는 1호선 시청역에서 걸어서',
+  d:[['이동','공연장 근처 식당으로 바로 갑니다. 지하철은 1호선 서울역에서 한 정거장인 시청역에 내려 정동길로 걷습니다.']]},
+ {t:'18:30',e:'19:15',k:'meal',tag:'저녁',h:'단체 저녁',p:'시청·정동 일대 <span class="chk">식당 확정 후 안내</span>',
+  d:[['메뉴','6인 단체석, 빨리 나오는 한식 메뉴. 공연 때문에 45분 안에 마칩니다.']]},
+ {t:'19:30',e:'20:50',k:'visit',tag:'공연',h:'전통뮤지컬 〈아리랑〉',p:'국립정동극장 (중구 정동)',m:'국립정동극장',chk:'예매 후 좌석 안내',
+  d:[['볼거리',['국립정동극장 예술단의 전통뮤지컬, 약 80분(인터미션 없음)']],
+     ['알아둘 것','19:10까지 극장에 들어갑니다. A 전석 60,000원. 늦으면 입장이 제한될 수 있습니다.'],
+     ['활동','저녁 자리에서 못다 한 1일차 소감은 공연 뒤 호텔로 걸어가며 나눕니다.']]},
+ {t:'20:50',e:'21:15',k:'move',tag:'이동',h:'정동 → 서울역 호텔',p:'택시 또는 1호선 시청역 → 서울역',
+  d:[['할 일','호텔로 돌아가 쉽니다. 내일 아침 07:30 조식, 08:10 마무리 협의.']]}
+];
+const D2=[
+ {t:'07:30',e:'08:10',k:'meal',tag:'조식',h:'호텔 조식, 체크아웃',p:'호텔',
+  d:[['할 일','객실 요금에 조식이 포함되어 있습니다. 짐은 백팩 하나로 챙겨 하루 종일 들고 다닙니다.']]},
+ {t:'08:10',e:'08:50',k:'work',tag:'협의',h:'마무리 협의',p:'호텔 라운지 또는 회의실',
+  d:[['활동','견학 소감, 학교별 적용 계획, 겨울방학 공동 실천 과제를 정합니다.']]},
+ {t:'08:50',e:'09:30',k:'move',tag:'이동',h:'서울역 → 창동역',p:'지하철 4호선, 환승 없음',
+  d:[['이동','서울역에서 4호선 당고개·진접 방면을 타고 창동역에서 내립니다. 약 40분.']]},
+ {t:'09:30',e:'11:20',k:'visit',tag:'견학',h:'서울로봇인공지능과학관',p:'도봉구 창동',m:'서울로봇인공지능과학관',
+  d:[['볼거리',['상설전시(2~4층): 로봇과 인공지능의 원리를 직접 다뤄 보는 전시','기획전 「안데르센 인사이드 아웃: 로봇과 동화의 만남」(4층)']],
+     ['꼭 지킬 것','전시 관람은 6명이 각자 예약해야 합니다(서울시 공공서비스예약). 예약하고 가지 않으면 6개월간 예약이 막히니, 못 가게 되면 꼭 취소해 주세요.'],
+     ['활동','교실에서 따라 할 수 있는 로봇·AI 활동을 골라 사진과 메모로 남깁니다.'],
+     ['시간','비행기 때문에 11:20에는 과학관을 나섭니다.']]},
+ {t:'11:20',e:'12:40',k:'move',tag:'이동',h:'창동역 → 김포공항역',p:'4호선 + 공항철도, 약 1시간 20분',
+  d:[['이동','창동역에서 4호선을 타고 서울역에서 공항철도로 갈아타 김포공항역에서 내립니다. 늦을 것 같으면 창동에서 택시 2대(3명씩)로 바로 공항에 갑니다.']]},
+ {t:'12:40',e:'13:20',k:'meal',tag:'점심',h:'탑승 수속, 간단한 점심',p:'김포공항 국내선',
+  d:[['메뉴','공항 식당에서 각자 간단히. 전날 밤 모바일 탑승권을 받아 두면 수속 시간이 줄어듭니다.']]},
+ {t:'13:50',e:'15:05',k:'move',tag:'항공',h:'김포 → 제주, 대한항공',p:'13:50 출발 · 15:05 도착 <span class="chk">편명 발권 후 안내</span>',
+  d:[['이동','대한항공 직항, 약 1시간 15분.']]},
+ {t:'15:05',k:'move',tag:'도착',h:'제주 도착, 해산',p:'제주국제공항',
+  d:[['할 일','항공권 탑승권과 영수증을 정산용으로 챙깁니다.']]}
+];
+const MEALS=[['12/18 점심','마곡나루역 주변, 견학 후 늦은 점심'],['12/18 저녁','시청·정동, 공연 전 6인 단체석 (식당 확정 후 안내)'],['12/19 조식','호텔 조식 (객실 요금 포함)'],['12/19 점심','김포공항, 탑승 전 간단히']];
+
+const dd=v=>Array.isArray(v)?'<ul>'+v.map(x=>'<li>'+x+'</li>').join('')+'</ul>':v;
+const row=(s,i,day)=>`<li class="k-${s.k}" id="d${day}-${i}"><div class="time">${s.t}${s.e?'<small>~'+s.e+'</small>':''}</div>
+<div class="box"><span class="tag">${s.tag}</span><h3>${s.h}${s.chk?' <span class="chk">'+s.chk+'</span>':''}</h3>
+<p class="place">${s.p}</p><div class="card"><dl>${s.d.map(([a,b])=>`<div><dt>${a}</dt><dd>${dd(b)}</dd></div>`).join('')}</dl></div>
+${s.m?`<a class="maplink" href="${map(s.m)}" target="_blank" rel="noopener">지도에서 보기</a>`:''}</div></li>`;
+document.getElementById('tl1').innerHTML=D1.map((s,i)=>row(s,i,1)).join('');
+document.getElementById('tl2').innerHTML=D2.map((s,i)=>row(s,i,2)).join('');
+document.getElementById('meals').innerHTML=MEALS.map(([a,b])=>`<div class="meal"><b>${a}</b><span>${b}</span></div>`).join('');
+
+const mins=t=>{const [h,m]=t.split(':').map(Number);return h*60+m};
+const now=new Date();
+const y=now.getFullYear(),mo=now.getMonth()+1,da=now.getDate();
+const cur=now.getHours()*60+now.getMinutes();
+const st=document.getElementById('status');
+let day=0;
+if(y===2026&&mo===12&&da===18)day=1;
+if(y===2026&&mo===12&&da===19)day=2;
+if(day){
+  const list=day===1?D1:D2;
+  let idx=-1;
+  list.forEach((s,i)=>{if(mins(s.t)<=cur)idx=i});
+  if(idx<0){st.innerHTML=`오늘은 <b>${day}일차</b>입니다. 첫 일정은 ${list[0].t} ${list[0].h}입니다.`;}
+  else{
+    const s=list[idx],li=document.getElementById(`d${day}-${idx}`);
+    li.classList.add('now');li.querySelector('h3').insertAdjacentHTML('beforeend','<span class="nowbadge">지금</span>');
+    const nx=list[idx+1];
+    st.innerHTML=`지금: <b>${s.h}</b>`+(nx?` · 다음 ${nx.t} ${nx.h}`:'');
+  }
+}else{
+  const start=new Date(2026,11,18),today=new Date(y,mo-1,da);
+  const left=Math.round((start-today)/864e5);
+  st.innerHTML=left>0?`출발까지 <b>${left}일</b> 남았습니다. 12월 18일(금) 08:50 제주국제공항 3층 출발장에서 만납니다.`:'워크샵 일정이 모두 끝났습니다. 수고 많으셨습니다.';
+}
+}
+</script>
+</body>
+</html>
