@@ -322,6 +322,7 @@ const D2=[
 const MEALS=[['12/18 점심','12:00~12:50 마곡나루역 인근 식당 (식비)'],['12/18 저녁','17:00 종로5가역 일대, 석식 및 간담회 (간담회비)'],['12/19 아침','각자 (식비)'],['12/19 점심','김포공항, 탑승 전 간단히 (식비)']];
 
 const won=n=>n.toLocaleString('ko-KR');
+{const seen=new Set();[...D1,...D2].forEach(s=>{s.b=(s.b||[]).filter(k=>!seen.has(k)&&seen.add(k))});}
 const dd=v=>Array.isArray(v)?'<ul>'+v.map(x=>'<li>'+x+'</li>').join('')+'</ul>':v;
 const links=s=>{let h='';
  if(s.m)h+=`<a class="maplink" href="${map(s.m)}" target="_blank" rel="noopener">지도</a>`;
